@@ -6,11 +6,26 @@ import { profile, experience, projects, skills, certs, education, activities } f
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
+function Spotlight() {
+  useEffect(() => {
+    const move = (e: PointerEvent) => {
+      const el = (e.target as HTMLElement | null)?.closest<HTMLElement>(".spot");
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    document.addEventListener("pointermove", move);
+    return () => document.removeEventListener("pointermove", move);
+  }, []);
+  return null;
+}
+
 function Disclosure({ title, meta, open, onToggle, children, small }: {
   title: string; meta?: string; open: boolean; onToggle: () => void; children: React.ReactNode; small?: boolean;
 }) {
   return (
-    <div className={small ? "border-t border-line first:border-t-0" : "rounded-lg border border-line bg-white"}>
+    <div className={small ? "border-t border-line first:border-t-0" : "spot relative rounded-lg border border-line bg-white/[0.04] backdrop-blur-sm"}>
       <button
         onClick={onToggle} aria-expanded={open}
         className={`flex w-full items-center justify-between gap-4 text-left ${small ? "py-3" : "px-5 py-4"}`}
@@ -76,7 +91,7 @@ export default function Home() {
           body: (
             <>
               <p className="text-sm leading-relaxed">{p.text}</p>
-              <ul className="mt-3 flex flex-wrap gap-2">{p.tags.map((t) => <li key={t} className="rounded bg-paper px-2 py-0.5 text-xs text-mute">{t}</li>)}</ul>
+              <ul className="mt-3 flex flex-wrap gap-2">{p.tags.map((t) => <li key={t} className="rounded bg-white/10 px-2 py-0.5 text-xs text-mute">{t}</li>)}</ul>
             </>
           ),
         }))} />
@@ -146,28 +161,29 @@ export default function Home() {
 
   return (
     <main className="mx-auto grid min-h-screen max-w-5xl gap-6 px-5 py-10 md:grid-cols-[300px_1fr] md:items-start">
+      <Spotlight />
       <motion.aside
         initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
-        className="rounded-lg border border-line bg-white p-6 md:sticky md:top-10"
+        className="spot relative z-10 rounded-lg border border-line bg-white/[0.04] p-6 backdrop-blur md:sticky md:top-10"
       >
         <img
-          src={`${base}/profile.jpg`} alt={profile.name} onError={(e) => (e.currentTarget.style.display = "none")}
-          className="mb-5 h-24 w-24 rounded-full object-cover object-top ring-2 ring-signal"
+          src={`${base}/Amir Irfan.jpg`} alt={profile.name} onError={(e) => (e.currentTarget.style.display = "none")}
+          className="mb-5 h-24 w-24 rounded-full object-cover object-top ring-2 ring-signal shadow-[0_0_32px_rgba(56,225,208,.4)]"
         />
-        <h1 className="font-display text-3xl font-bold leading-tight">{profile.name}</h1>
+        <h1 className="bg-gradient-to-r from-white via-cyan-200 to-indigo-300 bg-clip-text font-display text-3xl font-bold leading-tight text-transparent">{profile.name}</h1>
         <p className="mt-1 text-signal">{profile.role}</p>
         <p className="mt-2 flex items-center gap-2 text-sm text-mute"><MapPin size={15} />{profile.location}</p>
         <p className="mt-4 text-sm leading-relaxed">{profile.about}</p>
         <div className="mt-5 flex flex-wrap gap-2">
           {links.map(({ href, icon: Icon, label }) => (
-            <a key={label} href={href} className="flex items-center gap-1.5 rounded border border-ink px-3 py-1.5 text-sm hover:bg-ink hover:text-paper">
+            <a key={label} href={href} className="flex items-center gap-1.5 rounded border border-line px-3 py-1.5 text-sm transition-colors hover:border-signal hover:bg-signal hover:text-paper">
               <Icon size={15} />{label}
             </a>
           ))}
         </div>
       </motion.aside>
 
-      <div className="space-y-3">
+      <div className="relative z-10 space-y-3">
         {sections.map((s) => (
           <Disclosure key={s.id} title={s.title} meta={s.meta} open={section === s.id} onToggle={() => setSection(section === s.id ? null : s.id)}>
             {s.body}
@@ -178,10 +194,10 @@ export default function Home() {
       <AnimatePresence>
         {cert && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-ink/70 p-4" onClick={() => setCert(null)}>
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClick={() => setCert(null)}>
             <motion.div role="dialog" aria-modal="true" aria-label={cert.name}
               initial={{ scale: 0.96, y: 12 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.96, y: 12 }}
-              className="flex h-[85vh] w-full max-w-4xl flex-col overflow-hidden rounded-lg bg-white" onClick={(e) => e.stopPropagation()}>
+              className="flex h-[85vh] w-full max-w-4xl flex-col overflow-hidden rounded-lg border border-line bg-[#0d1424]" onClick={(e) => e.stopPropagation()}>
               <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
                 <p className="font-display font-semibold">{cert.name}</p>
                 <div className="flex items-center gap-3">

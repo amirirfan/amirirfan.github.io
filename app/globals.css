@@ -2,6 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 html { scroll-behavior: smooth; }
-body { @apply bg-paper text-ink font-body antialiased; }
+html { color-scheme: dark; }
+body {
+  @apply text-ink font-body antialiased;
+  background:
+    radial-gradient(60rem 40rem at 8% -10%, rgba(99,102,241,.38), transparent 60%),
+    radial-gradient(50rem 40rem at 100% 5%, rgba(34,211,238,.24), transparent 55%),
+    radial-gradient(55rem 40rem at 55% 115%, rgba(168,85,247,.28), transparent 60%),
+    #070B14;
+  background-attachment: fixed;
+}
+::selection { background: rgba(56,225,208,.35); }
 a:focus-visible, button:focus-visible { @apply outline outline-2 outline-offset-2 outline-signal; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Cursor spotlight, visible only inside cards */
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+  background: radial-gradient(200px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 225, 208, 0.2), rgba(99, 102, 241, 0.08) 45%, transparent 70%);
+}
+.spot:hover::before { opacity: 1; }

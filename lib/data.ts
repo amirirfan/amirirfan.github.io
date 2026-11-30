@@ -56,8 +56,8 @@ export const skills = [
 ];
 
 export const certs: { name: string; date: string; file?: string }[] = [
-  { name: "ISC² Certified in Cybersecurity (CC)", date: "Mar 2026", file: "/certs/isc2-cc.pdf" },
-  { name: "CompTIA Security+", date: "Aug 2025", file: "/certs/comptia-security-plus.pdf" },
+  { name: "ISC² Certified in Cybersecurity (CC)", date: "Mar 2026", file: "certs/Certied in Cybersecurity.pdf" },
+  { name: "CompTIA Security+", date: "Aug 2025", file: "certs/CompTIA Security+ ce certificate.pdf" },
   { name: "Cybersecurity Awareness Learner, CertiProf", date: "Apr 2025" },
   { name: "Social Engineering & Phishing Workshop, 0Day Academy", date: "Apr 2025" },
   { name: "Career in Cybersecurity, CCoE Malaysia", date: "Mar 2025" },
