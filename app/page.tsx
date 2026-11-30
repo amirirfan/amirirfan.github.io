@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Mail, Linkedin, Github, MapPin, ChevronDown, Eye, X, ExternalLink } from "lucide-react";
+import { Mail, Linkedin, Github, MapPin, ChevronDown, Eye, X, ExternalLink, Download, FileText } from "lucide-react";
 import { profile, experience, projects, skills, certs, education, activities } from "@/lib/data";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -180,6 +180,23 @@ export default function Home() {
               <Icon size={15} />{label}
             </a>
           ))}
+                </div>
+        <p className="mb-2 mt-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-mute">
+          <FileText size={14} />Resume
+        </p>
+        <div className="grid grid-cols-2 gap-2">
+          <a
+            href={`${base}/resume.pdf`} target="_blank" rel="noreferrer" aria-label="View resume"
+            className="flex items-center justify-center gap-2 rounded border border-signal px-3 py-2 text-sm font-semibold text-signal transition-colors hover:bg-signal hover:text-paper"
+          >
+            <Eye size={16} />View
+          </a>
+          <a
+            href={`${base}/resume.pdf`} download="Amir-Irfan-Resume.pdf" aria-label="Download resume"
+            className="flex items-center justify-center gap-2 rounded bg-signal px-3 py-2 text-sm font-semibold text-paper transition-opacity hover:opacity-90"
+          >
+            <Download size={16} />Download
+          </a>
         </div>
       </motion.aside>
 
