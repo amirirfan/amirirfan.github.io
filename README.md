@@ -16,29 +16,32 @@ Endpoint security · Identity · Incident response · ISO 27001
 ![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055FF?style=flat-square&logo=framer&logoColor=white)
 ![Lucide](https://img.shields.io/badge/Lucide_Icons-F56565?style=flat-square&logo=lucide&logoColor=white)
 
-
+ Uncomment after adding a screenshot to docs/preview.png
 <br />
 <img src="docs/preview.png" alt="Portfolio preview" width="860" />
+
 
 </div>
 
 ---
 
+> **Display only.** This repository hosts my personal portfolio website. It is not a template or an open-source project. Please do not copy, fork for reuse, or republish the code, content, photo, certificates or resume. See [Usage notice](#usage-notice).
+
 ## About
 
-My personal portfolio: a one-screen, dark-themed site where every section expands on demand, so recruiters can scan my background in seconds and dig into details only when they want to.
+My personal portfolio: a one-screen, dark-themed site where every section expands on demand, so recruiters can scan my background in seconds and open details only when they want to.
 
 I work at **Uzma Berhad** as an IT Executive, leading endpoint and identity projects such as the **Bitdefender to Microsoft Intune migration** and **Entra Hybrid Join** rollout, handling ransomware response, and supporting **ISO 27001:2022** governance. Certified in **CompTIA Security+** and **ISC² CC**.
 
 ## Features
 
 - **Compact layout:** profile panel on the left, expandable sections on the right. No endless scrolling.
-- **Dark gradient theme** with glass-style cards.
-- **Cursor spotlight** that lights up inside cards only (desktop, mouse).
-- **Certificate viewer:** click a certification to open the certificate in a modal (PDF or image).
-- **Fully static:** exported with Next.js and hosted free on GitHub Pages.
-- **Auto-deploy:** every push to `main` builds and publishes through GitHub Actions.
-- **Accessible basics:** keyboard focus states, `aria-expanded` on sections, `Esc` closes the modal.
+- **Dark cyber theme** with a grid background and glass-style cards.
+- **Kali-style terminal header and footer** with typewriter text.
+- **Cursor spotlight** that lights up inside cards (desktop, mouse).
+- **Certificate viewer:** open a certification in a modal.
+- **Resume:** view or download from the profile panel.
+- **Fully static:** exported with Next.js and hosted on GitHub Pages, deployed automatically with GitHub Actions.
 
 ## Tech stack
 
@@ -51,52 +54,22 @@ I work at **Uzma Berhad** as an IT Executive, leading endpoint and identity proj
 | Icons | Lucide |
 | Hosting | GitHub Pages + GitHub Actions |
 
-## Run locally
-
-Requires Node.js 20+.
-
-```bash
-git clone https://github.com/amirirfan/amirirfan.github.io.git
-cd amirirfan.github.io
-npm install
-npm run dev
-```
-
-Open <http://localhost:3000>.
-
-Preview the production build:
-
-```bash
-npm run build
-npx serve out
-```
-
 ## Project structure
 
 ```
-├── app/
-│   ├── layout.tsx        # fonts + metadata
-│   ├── page.tsx          # layout, expandable sections, certificate modal
-│   └── globals.css       # gradient background + card spotlight
-├── lib/data.ts           # all content (experience, projects, skills, certs)
-├── public/
-│   ├── profile.jpg       # profile photo
-│   └── certs/            # certificate PDFs / images
-└── .github/workflows/deploy.yml
+├── app/                  # pages, layout and global styles
+├── lib/data.ts           # site content
+├── public/               # static assets
+└── .github/workflows/    # automated deployment
 ```
 
-## Make it yours
+## Usage notice
 
-1. Edit **`lib/data.ts`** with your own details.
-2. Replace **`public/profile.jpg`** with your photo.
-3. Put certificates in **`public/certs/`** and match the `file` paths in `lib/data.ts`.
-4. Change the accent colour in **`tailwind.config.ts`** (`signal`).
+© 2026 Amir Irfan bin Azri. All rights reserved.
 
-## Deploy
+This repository is published **for viewing only**. The source code, text, photo, certificates and resume are not licensed for copying, modification, redistribution or reuse, in whole or in part, without my written permission. See [LICENSE](LICENSE).
 
-1. Push to `main`.
-2. In the repo go to **Settings → Pages → Source: GitHub Actions**.
-3. The workflow builds the site and publishes it at **https://amirirfan.github.io**.
+To request permission or ask a question, contact me on LinkedIn.
 
 ## Contact
 
