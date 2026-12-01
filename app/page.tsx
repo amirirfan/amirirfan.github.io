@@ -192,7 +192,7 @@ function Typewriter({ words }: { words: string[] }) {
       <Spotlight />
       <motion.header
         initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
-        className="relative z-10 flex flex-wrap items-center justify-between gap-3 md:col-span-2"
+        className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4 md:col-span-2"
       >
         <div className="font-mono text-sm leading-snug">
           <p className="text-blue-500">
