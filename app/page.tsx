@@ -168,7 +168,7 @@ function Typewriter({ words }: { words: string[] }) {
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-sm text-mute">ISACA CISM: exam participant, retake in review (Oct 2026).</p>
+          <p className="mt-3 text-sm text-mute">ISACA CISM exam: retake in review (Oct 2026). Training completed.</p>
         </>
       ),
     },

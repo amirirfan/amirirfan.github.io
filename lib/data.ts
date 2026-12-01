@@ -56,6 +56,7 @@ export const skills = [
 ];
 
 export const certs: { name: string; date: string; file?: string }[] = [
+  { name: "ISACA CISM Training (Completed)", date: "Oct 2025", file: "/certs/Trainocate-Certificate-UTC-11_4_2025 6_47_53 AM.pdf" },
   { name: "ISC² Certified in Cybersecurity (CC)", date: "Mar 2026", file: "certs/Certied in Cybersecurity.pdf" },
   { name: "CompTIA Security+", date: "Aug 2025", file: "certs/CompTIA Security+ ce certificate.pdf" },
   { name: "Cybersecurity Awareness Learner, CertiProf", date: "Apr 2025" },
@@ -69,6 +70,7 @@ export const education = [
   { name: "Universiti Sains Islam Malaysia (USIM)", detail: "BSc (Hons.) Computer Science, Information Security and Assurance. CGPA: 3.43", period: "2021 – 2025" },
   { name: "Universiti Sains Islam Malaysia (USIM)", detail: "Foundation in Science and Technology. CGPA: 3.26", period: "2020 – 2021" },
   { name: "Sekolah Izzuddin Shah, Ipoh, Perak.", detail: "Sijil Pelajaran Malaysia (SPM). 6A 3B 2C", period: "2019" },
+  { name: "Malaysian University English Test (MUET)", detail: "BAND: 4", period: "2021"}
 ];
 
 export const activities = [
