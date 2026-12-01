@@ -66,8 +66,9 @@ export const certs: { name: string; date: string; file?: string }[] = [
 ];
 
 export const education = [
-  { name: "Universiti Sains Islam Malaysia (USIM)", detail: "BSc (Hons.) Computer Science, Information Security and Assurance. CGPA 3.43", period: "2021 – 2025" },
-  { name: "Foundation in Science and Technology, USIM", detail: "CGPA 3.26", period: "2020 – 2021" },
+  { name: "Universiti Sains Islam Malaysia (USIM)", detail: "BSc (Hons.) Computer Science, Information Security and Assurance. CGPA: 3.43", period: "2021 – 2025" },
+  { name: "Universiti Sains Islam Malaysia (USIM)", detail: "Foundation in Science and Technology. CGPA: 3.26", period: "2020 – 2021" },
+  { name: "Sekolah Izzuddin Shah, Ipoh, Perak.", detail: "Sijil Pelajaran Malaysia (SPM). 6A 3B 2C", period: "2019" },
 ];
 
 export const activities = [

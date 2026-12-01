@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Mail, Linkedin, Github, MapPin, ChevronDown, Eye, X, ExternalLink, Download, FileText } from "lucide-react";
+import { Mail, Linkedin, Github, MapPin, ChevronDown, Eye, X, ExternalLink, Download, FileText, ShieldCheck } from "lucide-react";
 import { profile, experience, projects, skills, certs, education, activities } from "@/lib/data";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -65,6 +65,32 @@ function Rows({ rows }: { rows: { key: string; title: string; meta?: string; bod
 }
 
 export default function Home() {
+  const words = ["whoami", "cat certs.txt|grep ISC² CC", "echo CompTIA Security+", "./CISM --status exam_participant"];
+
+function Typewriter() {
+  const [i, setI] = useState(0);
+  const [n, setN] = useState(0);
+  const [del, setDel] = useState(false);
+  useEffect(() => {
+    const w = words[i];
+    const t = setTimeout(
+      () => {
+        if (!del && n < w.length) setN(n + 1);
+        else if (!del) setDel(true);
+        else if (n > 0) setN(n - 1);
+        else { setDel(false); setI((i + 1) % words.length); }
+      },
+      !del && n === w.length ? 1400 : del ? 40 : 80
+    );
+    return () => clearTimeout(t);
+  }, [n, del, i]);
+  return (
+    <span className="text-ink">
+      {words[i].slice(0, n)}
+      <span className="animate-pulse text-signal">▍</span>
+    </span>
+  );
+}
   const [section, setSection] = useState<string | null>("experience");
   const [cert, setCert] = useState<{ name: string; file: string } | null>(null);
   useEffect(() => {
@@ -111,6 +137,19 @@ export default function Home() {
       ),
     },
     {
+      id: "education", title: "Education",
+      body: (
+        <ul className="space-y-3">
+          {education.map((e) => (
+            <li key={`${e.name}-${e.detail}`} className="text-sm">
+              <p className="font-medium">{e.name} <span className="font-normal text-mute">({e.period})</span></p>
+              <p className="text-mute">{e.detail}</p>
+            </li>
+          ))}
+        </ul>
+      ),
+    },
+    {
       id: "credentials", title: "Certifications", meta: `${certs.length}`,
       body: (
         <>
@@ -133,19 +172,6 @@ export default function Home() {
       ),
     },
     {
-      id: "education", title: "Education",
-      body: (
-        <ul className="space-y-3">
-          {education.map((e) => (
-            <li key={e.name} className="text-sm">
-              <p className="font-medium">{e.name} <span className="font-normal text-mute">({e.period})</span></p>
-              <p className="text-mute">{e.detail}</p>
-            </li>
-          ))}
-        </ul>
-      ),
-    },
-    {
       id: "activities", title: "Activities", meta: `${activities.length}`,
       body: (
         <Rows rows={activities.map((a) => ({ key: a.name, title: a.name, meta: a.year, body: <p className="text-sm leading-relaxed">{a.text}</p> }))} />
@@ -160,8 +186,28 @@ export default function Home() {
   ];
 
   return (
-    <main className="mx-auto grid min-h-screen max-w-5xl gap-6 px-5 py-10 md:grid-cols-[300px_1fr] md:items-start">
+    <main className="mx-auto grid min-h-screen max-w-5xl gap-6 px-5 py-10 md:grid-cols-[340px_1fr] md:items-start">
       <Spotlight />
+      <motion.header
+        initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
+        className="relative z-10 flex flex-wrap items-center justify-between gap-3 md:col-span-2"
+      >
+        <div className="font-mono text-sm leading-snug">
+          <p className="text-blue-500">
+            ┌──(<span className="text-sky-400">amir㉿kali</span>)-[<span className="font-bold text-white">~/portfolio</span>]
+          </p>
+          <p className="text-blue-500">
+            └─<span className="text-sky-400">$</span> <Typewriter />
+          </p>
+        </div>
+        <span className="flex items-center gap-2 rounded-full border border-line bg-white/[0.04] px-3 py-1 text-xs backdrop-blur">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
+          </span>
+          Open to cybersecurity roles
+        </span>
+      </motion.header>
       <motion.aside
         initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
         className="spot relative z-10 rounded-lg border border-line bg-white/[0.04] p-6 backdrop-blur md:sticky md:top-10"
@@ -170,7 +216,7 @@ export default function Home() {
           src={`${base}/Amir Irfan.jpg`} alt={profile.name} onError={(e) => (e.currentTarget.style.display = "none")}
           className="mb-5 h-24 w-24 rounded-full object-cover object-top ring-2 ring-signal shadow-[0_0_32px_rgba(56,225,208,.4)]"
         />
-        <h1 className="bg-gradient-to-r from-white via-cyan-200 to-indigo-300 bg-clip-text font-display text-3xl font-bold leading-tight text-transparent">{profile.name}</h1>
+        <h1 className="bg-gradient-to-r from-white via-cyan-200 to-indigo-300 bg-clip-text font-display text-3xl whitespace-nowrap font-bold leading-tight text-transparent">{profile.name}</h1>
         <p className="mt-1 text-signal">{profile.role}</p>
         <p className="mt-2 flex items-center gap-2 text-sm text-mute"><MapPin size={15} />{profile.location}</p>
         <p className="mt-4 text-sm leading-relaxed">{profile.about}</p>
