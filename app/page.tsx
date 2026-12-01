@@ -65,9 +65,10 @@ function Rows({ rows }: { rows: { key: string; title: string; meta?: string; bod
 }
 
 export default function Home() {
-  const words = ["whoami", "cat certs.txt|grep ISC² CC", "echo CompTIA Security+", "./CISM --status exam_participant"];
+  const headerWords = ["whoami", "cat certs.txt|grep ISC² CC", "echo CompTIA Security+", "./CISM --status exam_participant"];
+  const footerWords = ['echo "Thanks for visiting"', 'echo "Let\'s connect"',];
 
-function Typewriter() {
+function Typewriter({ words }: { words: string[] }) {
   const [i, setI] = useState(0);
   const [n, setN] = useState(0);
   const [del, setDel] = useState(false);
@@ -186,6 +187,7 @@ function Typewriter() {
   ];
 
   return (
+    <>
     <main className="mx-auto grid min-h-screen max-w-5xl gap-6 px-5 py-10 md:grid-cols-[340px_1fr] md:items-start">
       <Spotlight />
       <motion.header
@@ -197,15 +199,15 @@ function Typewriter() {
             ┌──(<span className="text-sky-400">amir㉿kali</span>)-[<span className="font-bold text-white">~/portfolio</span>]
           </p>
           <p className="text-blue-500">
-            └─<span className="text-sky-400">$</span> <Typewriter />
+            └─<span className="text-sky-400">$</span> <Typewriter words={headerWords} />
           </p>
         </div>
-        <span className="flex items-center gap-2 rounded-full border border-line bg-white/[0.04] px-3 py-1 text-xs backdrop-blur">
-          <span className="relative flex h-2 w-2">
+        <span className="flex items-center gap-2 rounded-full border border-line bg-white/[0.05] px-3 py-1 text-xs backdrop-blur">
+          <span className="relative flex h-2.5 w-2.5">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-signal" />
           </span>
-          Open to cybersecurity roles
+          Open to any IT security roles
         </span>
       </motion.header>
       <motion.aside
@@ -276,5 +278,17 @@ function Typewriter() {
         )}
       </AnimatePresence>
     </main>
+         <footer className="relative z-10 mx-auto max-w-5xl px-5 pb-10">
+      <div className="border-t border-line pt-6">
+        <p className="font-mono text-sm text-mute">
+          <span className="text-blue-500">└─</span>
+          <span className="text-sky-400">$</span> <Typewriter words={footerWords} />
+        </p>
+        <p className="mt-4 text-xs text-mute">
+          © {new Date().getFullYear()} Amir Irfan Azri · Built with Next.js, Tailwind CSS and Framer Motion · Last updated: Dec 2026
+        </p>
+      </div>
+    </footer>
+    </>
   );
 }
